@@ -302,10 +302,12 @@ static bool parse_report_descriptor(const uint8_t *desc, size_t len, HidReportMa
         else rt = ReportType::FEATURE;
 
         uint8_t rt_idx = (uint8_t)rt - 1;
-        bool is_constant = (data_unsigned & 0x01);  // bit 0 = Constant
 
         for (uint16_t i = 0; i < report_count; i++) {
-          if (!is_constant && i < usage_count) {
+          // Don't skip Constant items: CyberPower (e.g. CST135UC2) flags
+          // read-only Feature/Input data as Constant (0x23 / 0xA3). Padding
+          // never carries a Usage, so i < usage_count already excludes it.
+          if (i < usage_count) {
             HidField field;
             field.usage_page = usage_page;
             field.usage = usages[i];
