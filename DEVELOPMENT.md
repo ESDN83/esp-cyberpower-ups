@@ -53,9 +53,11 @@ Some status flags come as **Input Reports** (Interrupt IN).
 | 0x85 | 0x0045 | Discharging (on battery) | bool |
 | 0x85 | 0x00D0 | AC Present | bool |
 | 0x85 | 0x0042 | Below Remaining Capacity Limit | bool |
-| 0x85 | 0x00D3 | Shutdown Imminent | bool |
-| 0x85 | 0x0065 | Overload | bool |
-| 0x85 | 0x006B | Need Replacement | bool |
+| 0x84 | 0x0069 | Shutdown Imminent | bool |
+| 0x84 | 0x0065 | Overload | bool |
+| 0x85 | 0x004B | Need Replacement | bool |
+
+Usage IDs follow NUT's `hid_usage_lkp[]` in `drivers/libhid.c`.
 
 ### Communication Flow
 

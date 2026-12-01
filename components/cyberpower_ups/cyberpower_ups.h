@@ -1162,7 +1162,7 @@ class CyberpowerUpsComponent : public Component {
     f = report_map_.find(USAGE_PAGE_BATTERY, BAT_USAGE_CHARGING);
     if (f && read_field_value_(f, val)) tmp.charging = (val != 0);
 
-    f = report_map_.find(USAGE_PAGE_BATTERY, BAT_USAGE_OVERLOAD);
+    f = report_map_.find(USAGE_PAGE_POWER_DEVICE, PD_USAGE_OVERLOAD);
     if (f && read_field_value_(f, val)) tmp.overload = (val != 0);
 
     f = report_map_.find(USAGE_PAGE_BATTERY, BAT_USAGE_BELOW_REMAINING_CAP);
@@ -1171,7 +1171,7 @@ class CyberpowerUpsComponent : public Component {
     f = report_map_.find(USAGE_PAGE_BATTERY, BAT_USAGE_NEED_REPLACEMENT);
     if (f && read_field_value_(f, val)) tmp.replace_battery = (val != 0);
 
-    f = report_map_.find(USAGE_PAGE_BATTERY, BAT_USAGE_SHUTDOWN_IMMINENT);
+    f = report_map_.find(USAGE_PAGE_POWER_DEVICE, PD_USAGE_SHUTDOWN_IMMINENT);
     if (f && read_field_value_(f, val)) tmp.shutdown_imminent = (val != 0);
 
     // ── State Machine (operates on local snapshot) ──
