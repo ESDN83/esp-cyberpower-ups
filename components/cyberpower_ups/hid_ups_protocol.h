@@ -54,6 +54,13 @@ static constexpr uint16_t PD_USAGE_CONFIG_APPARENT_POWER = 0x0043;
 static constexpr uint16_t PD_USAGE_CONFIG_ACTIVE_POWER   = 0x0044;
 static constexpr uint16_t PD_USAGE_SWITCHABLE       = 0x006B;
 
+// ── Power Device Page (0x84) — PresentStatus bits ───────────
+// Overload and ShutdownImminent belong to the Power Device page, not
+// the Battery System page. Usage numbers match NUT's hid_usage_lkp[]
+// in drivers/libhid.c.
+static constexpr uint16_t PD_USAGE_OVERLOAD           = 0x0065;
+static constexpr uint16_t PD_USAGE_SHUTDOWN_IMMINENT  = 0x0069;
+
 // ── Power Device Page (0x84) — writable command usages ──────
 // These live in FEATURE reports and are written via SET_REPORT to
 // trigger UPS actions. Usage numbers per HID Power Device Class spec.
@@ -72,12 +79,10 @@ static constexpr uint16_t BAT_USAGE_CHARGING             = 0x0044;
 static constexpr uint16_t BAT_USAGE_DISCHARGING          = 0x0045;
 static constexpr uint16_t BAT_USAGE_AC_PRESENT           = 0x00D0;
 static constexpr uint16_t BAT_USAGE_BELOW_REMAINING_CAP  = 0x0042;
-static constexpr uint16_t BAT_USAGE_SHUTDOWN_IMMINENT    = 0x00D3;
-static constexpr uint16_t BAT_USAGE_REMAINING_TIME_LIMIT = 0x006A;
+static constexpr uint16_t BAT_USAGE_REMAINING_TIME_LIMIT = 0x002A;  // 0x6A is AverageTimeToFull
 static constexpr uint16_t BAT_USAGE_CAPACITY_MODE        = 0x002C;
-static constexpr uint16_t BAT_USAGE_BATTERY_PRESENT      = 0x00D2;
-static constexpr uint16_t BAT_USAGE_OVERLOAD             = 0x0065;
-static constexpr uint16_t BAT_USAGE_NEED_REPLACEMENT     = 0x006B;
+static constexpr uint16_t BAT_USAGE_BATTERY_PRESENT      = 0x00D1;  // 0xD2 is PowerFail
+static constexpr uint16_t BAT_USAGE_NEED_REPLACEMENT     = 0x004B;  // 0x6B is CycleCount
 
 // ── HID Report Descriptor item types ────────────────────────
 enum class HidItemType : uint8_t {
